@@ -1,20 +1,46 @@
 # Screenz
 
-A fast screenshot tool for Windows: capture a region, capture a scrolling page, edit and copy.
+Screenz is a fast screenshot tool for Windows.
+
+- **Edge widget**: a thin strip at the screen edge that opens at once when you point at it. Drag its center grip to move it along any screen edge.
+- **Region capture**: freezes all monitors immediately so you can drag a box and copy the image to the clipboard.
+- **Scrolling capture**: captures long pages automatically or as you scroll, with a live preview.
+- **History and Editor**: keeps recent captures locally so you can crop, blur, draw arrows and boxes, add text, and pick any pixel color from the screen with the eyedropper.
 
 ## Install
 
-1. Download `Screenz-Setup-<version>.exe` from the [latest release](https://github.com/ScottN-PV/screenz-releases/releases/latest).
-2. Run it. No administrator rights are necessary.
+1. Open the [Latest release](https://github.com/ScottN-PV/screenz-releases/releases/latest).
+2. Download the installer (`Screenz-Setup-*.exe`) from that release page.
+3. Run the installer. Screenz installs for your Windows account only and does not require administrator rights.
 
-The setup file does not have a code signing certificate yet. Windows can show a warning at the first start.
+### If Windows shows "Windows protected your PC"
 
-## Updates
+Screenz is an independent release without a commercial Authenticode code-signing certificate, so Microsoft Defender SmartScreen may show a blue prompt the first time you run the installer:
 
-Screenz looks for new versions on this page and shows a small arrow when one is ready. Click the arrow to update. Each update is signed, and Screenz refuses a changed file.
+1. Click **More info**.
+2. Click **Run anyway**.
+
+You can verify the download SHA-256 digest against the `sha256` field in `latest.json` on the same release page.
+
+## First start
+
+After the first install, Screenz opens a short Welcome window once to show where the edge widget is, your current hotkeys, and an optional **Start with Windows** switch. You can open it again later from **Settings > About > Show welcome page**, and view the quick reference in **Settings > Help**.
+
+## Update
+
+- Screenz checks this repository for new releases automatically (you can turn this off in **Settings > Updates**).
+- Every update manifest (`latest.json`) is signed with an ECDSA P-256 signature (`latest.json.sig`) verified by Screenz before downloading or installing.
+- When an update is ready, an amber dot appears on the widget. Click the **Update** badge on the widget or open **Settings > Updates** to install and restart.
+- If a new version fails to start after an update, Screenz restores the previous version automatically.
+
+## Uninstall
+
+1. Open Windows **Settings > Apps > Installed apps**.
+2. Select **Screenz** and click **Uninstall**.
+3. During uninstall, Screenz asks whether to delete or keep your local capture history and settings. Files you exported separately stay in their folders.
 
 ## Privacy
 
-Captures stay on your computer. The update check sends no captures.
-
-Licenses of the included software are in `THIRD-PARTY-NOTICES.txt` in the install folder.
+- Captures stay on your computer.
+- Screenz sends no captures, no telemetry, and no personal data.
+- The update check reads two small files (`latest.json` and `latest.json.sig`) from GitHub over HTTPS with cookies and authentication disabled, and sends nothing else. When a verified newer release is found, Screenz downloads the installer (verified by SHA-256) and installs it only when you choose to update.
