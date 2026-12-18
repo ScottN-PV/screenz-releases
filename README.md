@@ -44,3 +44,7 @@ After the first install, Screenz opens a short Welcome window once to show where
 - Captures stay on your computer.
 - Screenz sends no captures, no telemetry, and no personal data.
 - The update check reads two small files (`latest.json` and `latest.json.sig`) from GitHub over HTTPS with cookies and authentication disabled, and sends nothing else. When a verified newer release is found, Screenz downloads the installer (verified by SHA-256) and installs it only when you choose to update.
+
+## License and source
+
+Screenz is free software. The installers on this page, from version 0.12.0, are licensed under the GNU General Public License, version 3 or any later version, unless the release notes state a different license. The source code and the license text are at [github.com/ScottN-PV/screenz](https://github.com/ScottN-PV/screenz).
